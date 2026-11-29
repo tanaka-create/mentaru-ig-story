@@ -1740,32 +1740,36 @@
   "posted_at": "2026-11-29T06:01+09:00",
   "media_type": "IMAGE",
   "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4040621864102494545",
-  "fetched_at": "2026-11-29T08:47+09:00",
-  "views": 10,
-  "reach": 9,
+  "fetched_at": "2026-11-29T16:44+09:00",
+  "views": 25,
+  "reach": 21,
   "replies": 0,
   "shares": 0,
-  "total_interactions": 0,
+  "total_interactions": 1,
   "follows": 0,
   "profile_visits": 0,
   "navigation": {
-   "tap_forward": 8
+   "swipe_forward": 2,
+   "tap_forward": 15,
+   "tap_exit": 3
   }
  },
  "18154333318510232": {
   "posted_at": "2026-11-29T06:01+09:00",
   "media_type": "IMAGE",
   "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4040621653179310759",
-  "fetched_at": "2026-11-29T08:47+09:00",
-  "views": 10,
-  "reach": 9,
+  "fetched_at": "2026-11-29T16:44+09:00",
+  "views": 27,
+  "reach": 25,
   "replies": 0,
   "shares": 0,
-  "total_interactions": 0,
+  "total_interactions": 1,
   "follows": 0,
   "profile_visits": 0,
   "navigation": {
-   "tap_forward": 8
+   "tap_forward": 18,
+   "tap_exit": 3,
+   "swipe_forward": 1
   }
  }
 }
