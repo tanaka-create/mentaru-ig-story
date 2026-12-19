@@ -37,6 +37,8 @@ def main():
     me = api("GET", UID, fields="username")
     print("アカウント:", me.get("username"), "/ 動画:", video.name, f"{video.stat().st_size/1e6:.1f}MB / キャプション {len(caption)}文字")
     if "--check" in sys.argv:
+        for m in api("GET", f"{UID}/media", fields="id,media_type,timestamp,permalink", limit=4).get("data", []):
+            print("最近の投稿:", m.get("id"), m.get("media_type"), m.get("timestamp"), m.get("permalink"))
         return
     tags = [t.strip().lstrip("@") for t in os.environ.get("IG_USER_TAGS", "").split(",") if t.strip()]
     extra = {"user_tags": json.dumps([{"username": t} for t in tags])} if tags else {}
