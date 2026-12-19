@@ -12,9 +12,9 @@ on:
         required: false
         default: ''
       mode:
-        description: 'check=鍵と動画の確認だけ / post=投稿する'
+        description: 'check=鍵と動画の確認だけ / post=投稿する / delete=投稿を削除（name に投稿IDを入れる）'
         type: choice
-        options: [check, post]
+        options: [check, post, delete]
         default: check
 
 concurrency:
@@ -33,7 +33,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_USER_TAGS: ${{ github.event.inputs.tags }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "post" ]; then
+          if [ "${{ github.event.inputs.mode }}" = "delete" ]; then
+            python3 post_reel.py --delete "${{ github.event.inputs.name }}"
+          elif [ "${{ github.event.inputs.mode }}" = "post" ]; then
             python3 post_reel.py "reels/${{ github.event.inputs.name }}.mp4" "reels/${{ github.event.inputs.name }}.txt"
           else
             python3 post_reel.py "reels/${{ github.event.inputs.name }}.mp4" "reels/${{ github.event.inputs.name }}.txt" --check

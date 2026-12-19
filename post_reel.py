@@ -16,7 +16,7 @@ def api(method, path, **params):
     params["access_token"] = TOKEN
     data = urlencode(params).encode()
     url = f"{API}/{path}"
-    req = Request(url if method == "POST" else f"{url}?{data.decode()}", data=data if method == "POST" else None, method=method)
+    req = Request(url if method == "POST" else f"{url}?{data.decode()}", data=data if method == "POST" else None, method=method)  # GET/DELETE はクエリで送る
     try:
         with urlopen(req, timeout=120) as r:
             return json.load(r)
@@ -25,6 +25,11 @@ def api(method, path, **params):
 
 
 def main():
+    if sys.argv[1] == "--delete":
+        mid = sys.argv[2]
+        print("削除する投稿:", api("GET", mid, fields="permalink,timestamp"))
+        print("削除結果:", api("DELETE", mid))
+        return
     video, cap = Path(sys.argv[1]), Path(sys.argv[2])
     caption = cap.read_text(encoding="utf-8").strip()
     if not TOKEN or not UID:
