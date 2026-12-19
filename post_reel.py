@@ -1,6 +1,6 @@
 """めんたるIGにリールを1本投稿する（手動実行用）。
 使い方: python3 post_reel.py reels/<名前>.mp4 reels/<名前>.txt [--check]
-動画は Instagram の「再開可能アップロード」で直接送る（公開URLを渡さない方式）。"""
+動画は公開リポジトリの raw URL（コミット固定）を Instagram に取り込ませる（再開可能アップロードは ProcessingFailedError で失敗したため 2026-12-19 変更）。"""
 import json, os, sys, time
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -36,15 +36,11 @@ def main():
     tags = [t.strip().lstrip("@") for t in os.environ.get("IG_USER_TAGS", "").split(",") if t.strip()]
     extra = {"user_tags": json.dumps([{"username": t} for t in tags])} if tags else {}
     print("タグ付け:", tags or "なし")
-    c = api("POST", f"{UID}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
-    cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v22.0/{c['id']}"
-    body = video.read_bytes()
-    req = Request(uri, data=body, method="POST", headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(body))})
-    try:
-        with urlopen(req, timeout=600) as r:
-            print("アップロード:", json.load(r))
-    except HTTPError as e:
-        raise RuntimeError(f"upload: {e.read().decode()[:300]}") from None
+    sha = os.environ.get("GITHUB_SHA", "main")
+    url = f"https://raw.githubusercontent.com/tanaka-create/mentaru-ig-story/{sha}/{video.as_posix()}"
+    print("動画URL:", url)
+    c = api("POST", f"{UID}/media", media_type="REELS", video_url=url, caption=caption, share_to_feed="true", **extra)
+    cid = c["id"]
     for i in range(60):
         st = api("GET", cid, fields="status_code,status")
         print("処理状況:", st.get("status_code"))
