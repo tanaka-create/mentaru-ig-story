@@ -1,0 +1,40 @@
+name: めんたるIG リールを投稿（手動）
+
+# reels/ に置いた動画とキャプションを、ボタンを押したときだけ1本投稿する
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'reels/ の中のファイル名（拡張子なし。<名前>.mp4 と <名前>.txt）'
+        required: true
+      tags:
+        description: 'タグ付けするアカウント（カンマ区切り・@なし）'
+        required: false
+        default: ''
+      mode:
+        description: 'check=鍵と動画の確認だけ / post=投稿する'
+        type: choice
+        options: [check, post]
+        default: check
+
+concurrency:
+  group: mentaru-reel
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: リールを投稿する
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_USER_TAGS: ${{ github.event.inputs.tags }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "post" ]; then
+            python3 post_reel.py "reels/${{ github.event.inputs.name }}.mp4" "reels/${{ github.event.inputs.name }}.txt"
+          else
+            python3 post_reel.py "reels/${{ github.event.inputs.name }}.mp4" "reels/${{ github.event.inputs.name }}.txt" --check
+          fi
