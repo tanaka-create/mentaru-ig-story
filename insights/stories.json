@@ -2330,5 +2330,37 @@
    "profile_visits": "(#10) Application does not have permission for this action",
    "navigation": "(#10) Application does not have permission for this action"
   }
+ },
+ "18280499761305917": {
+  "posted_at": "2026-12-25T06:01+09:00",
+  "media_type": "IMAGE",
+  "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4059466042962451777",
+  "fetched_at": "2026-12-25T08:06+09:00",
+  "errors": {
+   "views": "(#10) Application does not have permission for this action",
+   "reach": "(#10) Application does not have permission for this action",
+   "replies": "(#10) Application does not have permission for this action",
+   "shares": "(#10) Application does not have permission for this action",
+   "total_interactions": "(#10) Application does not have permission for this action",
+   "follows": "(#10) Application does not have permission for this action",
+   "profile_visits": "(#10) Application does not have permission for this action",
+   "navigation": "(#10) Application does not have permission for this action"
+  }
+ },
+ "17892317346491509": {
+  "posted_at": "2026-12-25T06:01+09:00",
+  "media_type": "IMAGE",
+  "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4059465882815528659",
+  "fetched_at": "2026-12-25T08:06+09:00",
+  "errors": {
+   "views": "(#10) Application does not have permission for this action",
+   "reach": "(#10) Application does not have permission for this action",
+   "replies": "(#10) Application does not have permission for this action",
+   "shares": "(#10) Application does not have permission for this action",
+   "total_interactions": "(#10) Application does not have permission for this action",
+   "follows": "(#10) Application does not have permission for this action",
+   "profile_visits": "(#10) Application does not have permission for this action",
+   "navigation": "(#10) Application does not have permission for this action"
+  }
  }
 }
