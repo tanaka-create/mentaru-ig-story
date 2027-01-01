@@ -2559,7 +2559,7 @@
   "posted_at": "2027-01-01T10:35+09:00",
   "media_type": "IMAGE",
   "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4064677601839024481",
-  "fetched_at": "2027-01-02T01:49+09:00",
+  "fetched_at": "2027-01-02T08:53+09:00",
   "errors": {
    "views": "(#10) Application does not have permission for this action",
    "reach": "(#10) Application does not have permission for this action",
@@ -2575,7 +2575,39 @@
   "posted_at": "2027-01-01T10:36+09:00",
   "media_type": "IMAGE",
   "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4064677748606153038",
-  "fetched_at": "2027-01-02T01:49+09:00",
+  "fetched_at": "2027-01-02T08:53+09:00",
+  "errors": {
+   "views": "(#10) Application does not have permission for this action",
+   "reach": "(#10) Application does not have permission for this action",
+   "replies": "(#10) Application does not have permission for this action",
+   "shares": "(#10) Application does not have permission for this action",
+   "total_interactions": "(#10) Application does not have permission for this action",
+   "follows": "(#10) Application does not have permission for this action",
+   "profile_visits": "(#10) Application does not have permission for this action",
+   "navigation": "(#10) Application does not have permission for this action"
+  }
+ },
+ "17942417628416081": {
+  "posted_at": "2027-01-02T06:00+09:00",
+  "media_type": "IMAGE",
+  "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4065263987062547307",
+  "fetched_at": "2027-01-02T08:53+09:00",
+  "errors": {
+   "views": "(#10) Application does not have permission for this action",
+   "reach": "(#10) Application does not have permission for this action",
+   "replies": "(#10) Application does not have permission for this action",
+   "shares": "(#10) Application does not have permission for this action",
+   "total_interactions": "(#10) Application does not have permission for this action",
+   "follows": "(#10) Application does not have permission for this action",
+   "profile_visits": "(#10) Application does not have permission for this action",
+   "navigation": "(#10) Application does not have permission for this action"
+  }
+ },
+ "17894632149624793": {
+  "posted_at": "2027-01-02T06:00+09:00",
+  "media_type": "IMAGE",
+  "permalink": "https://www.instagram.com/stories/mentalsalon_comm/4065263849288081952",
+  "fetched_at": "2027-01-02T08:53+09:00",
   "errors": {
    "views": "(#10) Application does not have permission for this action",
    "reach": "(#10) Application does not have permission for this action",
